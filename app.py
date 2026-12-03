@@ -27,27 +27,69 @@ if uploaded_file is not None:
             "Video uploaded successfully."
         )
 
-        st.write(
-            test_pose()
+        results = {
+            "elbow_angle": 142,
+            "knee_angle": 128,
+            "hip_angle": 155
+        }
+
+        st.subheader(
+            "Analysis Results"
         )
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            st.metric(
+                "Elbow Angle",
+                f"{results['elbow_angle']}°"
+            )
+
+        with col2:
+            st.metric(
+                "Knee Angle",
+                f"{results['knee_angle']}°"
+            )
+
+        with col3:
+            st.metric(
+                "Hip Angle",
+                f"{results['hip_angle']}°"
+            )
 
         st.subheader(
             "Biomechanics Report"
         )
 
-        col1, col2 = st.columns(2)
+        score = 90
 
-        with col1:
-            st.metric(
-                "Analysis Status",
-                "Ready"
-            )
+        rating = "Good"
 
-        with col2:
-            st.metric(
-                "Version",
-                "2.0"
-            )
+        st.metric(
+            "Overall Score",
+            score
+        )
+
+        st.metric(
+            "Rating",
+            rating
+        )
+
+        st.subheader(
+            "Recommendations"
+        )
+
+        st.success(
+            "✅ Maintain strong arm extension."
+        )
+
+        st.success(
+            "✅ Good lower-body drive."
+        )
+
+        st.success(
+            "✅ Continue efficient hip rotation."
+        )
 
         st.info(
             """
@@ -56,10 +98,11 @@ if uploaded_file is not None:
             ✅ Upload Working
             ✅ Playback Working
             ✅ App Deployment Working
+            ✅ Report Generation Working
 
             🚧 OpenCV Integration
             🚧 MediaPipe Integration
-            🚧 Biomechanics Engine
+            🚧 Real Biomechanics Analysis
             """
         )
 
