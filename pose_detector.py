@@ -1,8 +1,8 @@
 def test_pose():
 
     return {
-        "athlete_detected": True,
-        "elbow_angle": 142,
-        "knee_angle": 128,
-        "hip_angle": 155
+        "elbow_angle": 0,
+        "knee_angle": 0,
+        "hip_angle": 0,
+        "status": "Awaiting real pose detection"
     }
