@@ -27,11 +27,7 @@ if uploaded_file is not None:
             "Video uploaded successfully."
         )
 
-        results = {
-            "elbow_angle": 142,
-            "knee_angle": 128,
-            "hip_angle": 155
-        }
+        results = test_pose()
 
         st.subheader(
             "Analysis Results"
