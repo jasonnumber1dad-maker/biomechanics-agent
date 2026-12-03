@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 st.title("🥎 Apex Fastpitch Biomechanics Agent")
-st.caption("Version 2.1")
+st.caption("Version 2.2")
 
 uploaded_file = st.file_uploader(
     "Upload Softball Video",
@@ -32,6 +32,12 @@ if uploaded_file is not None:
         st.warning(
             results["status"]
         )
+
+        if results.get("video_loaded", False):
+
+            st.success(
+                "Video file successfully passed to analysis engine."
+            )
 
         st.subheader(
             "Analysis Results"
@@ -61,19 +67,21 @@ if uploaded_file is not None:
             "Biomechanics Report"
         )
 
-        if (
-            results["elbow_angle"] == 0
-            and results["knee_angle"] == 0
-            and results["hip_angle"] == 0
-        ):
+        analysis_available = (
+            results["elbow_angle"] > 0
+            or results["knee_angle"] > 0
+            or results["hip_angle"] > 0
+        )
 
-            score = "N/A"
-            rating = "Awaiting Analysis"
-
-        else:
+        if analysis_available:
 
             score = 90
             rating = "Good"
+
+        else:
+
+            score = "N/A"
+            rating = "Awaiting Analysis"
 
         col1, col2 = st.columns(2)
 
@@ -93,7 +101,7 @@ if uploaded_file is not None:
             "Recommendations"
         )
 
-        if score == "N/A":
+        if not analysis_available:
 
             st.info(
                 "Real pose detection has not been connected yet."
@@ -128,6 +136,7 @@ if uploaded_file is not None:
 
             🚧 OpenCV Integration
             🚧 MediaPipe Integration
+            🚧 Frame Extraction
             🚧 Real Biomechanics Analysis
             """
         )
