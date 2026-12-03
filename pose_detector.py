@@ -1,2 +1,7 @@
+import mediapipe as mp
+
+mp_pose = mp.solutions.pose
+
+
 def test_pose():
-    return "Pose detector loaded."
+    return "MediaPipe loaded successfully."
