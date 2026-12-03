@@ -1,3 +1,4 @@
+from pose_detector import test_pose
 import streamlit as st
 
 st.set_page_config(
@@ -27,7 +28,7 @@ if uploaded_file is not None:
         )
 
         st.write(
-            "Next step: Pose Detection"
+            test_pose()
         )
 st.divider()
 
