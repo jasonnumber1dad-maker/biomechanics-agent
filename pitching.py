@@ -67,4 +67,7 @@ def process_pitching(video_path):
             frame
         )
 
-        
+        if cv2.waitKey(1) & 0xFF == 27:
+            break
+
+    cap.release()
