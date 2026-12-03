@@ -8,18 +8,18 @@ st.set_page_config(
 )
 
 st.title("🥎 Apex Fastpitch Biomechanics Agent")
-st.caption("Version 1.0")
+st.caption("Version 2.0")
 
 uploaded_file = st.file_uploader(
-    "Upload Pitching Video",
+    "Upload Softball Video",
     type=["mp4", "mov", "avi"]
 )
 
 if uploaded_file is not None:
 
-    st.success("Video uploaded successfully!")
-
-    st.video(uploaded_file.getvalue())
+    st.video(
+        uploaded_file.getvalue()
+    )
 
     if st.button("Analyze Video"):
 
@@ -30,6 +30,39 @@ if uploaded_file is not None:
         st.write(
             test_pose()
         )
+
+        st.subheader(
+            "Biomechanics Report"
+        )
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric(
+                "Analysis Status",
+                "Ready"
+            )
+
+        with col2:
+            st.metric(
+                "Version",
+                "2.0"
+            )
+
+        st.info(
+            """
+            Current system status:
+
+            ✅ Upload Working
+            ✅ Playback Working
+            ✅ App Deployment Working
+
+            🚧 OpenCV Integration
+            🚧 MediaPipe Integration
+            🚧 Biomechanics Engine
+            """
+        )
+
 st.divider()
 
 st.caption(
