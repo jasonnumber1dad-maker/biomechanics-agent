@@ -9,6 +9,6 @@ def analyze_pitching():
             "stride_length": None
         },
         "recommendations": [
-            "Video pose detection not yet enabled."
+            "Pose detection not yet enabled."
         ]
     }
