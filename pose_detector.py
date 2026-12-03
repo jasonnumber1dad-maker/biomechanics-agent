@@ -4,5 +4,5 @@ def test_pose():
         "elbow_angle": 0,
         "knee_angle": 0,
         "hip_angle": 0,
-        "status": "Awaiting real pose detection"
+        "status": "Video received. Frame extraction coming next."
     }
