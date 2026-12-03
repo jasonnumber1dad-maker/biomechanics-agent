@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 st.title("🥎 Apex Fastpitch Biomechanics Agent")
-st.caption("Version 2.0")
+st.caption("Version 2.1")
 
 uploaded_file = st.file_uploader(
     "Upload Softball Video",
@@ -28,6 +28,10 @@ if uploaded_file is not None:
         )
 
         results = test_pose()
+
+        st.warning(
+            results["status"]
+        )
 
         st.subheader(
             "Analysis Results"
@@ -57,35 +61,61 @@ if uploaded_file is not None:
             "Biomechanics Report"
         )
 
-        score = 90
+        if (
+            results["elbow_angle"] == 0
+            and results["knee_angle"] == 0
+            and results["hip_angle"] == 0
+        ):
 
-        rating = "Good"
+            score = "N/A"
+            rating = "Awaiting Analysis"
 
-        st.metric(
-            "Overall Score",
-            score
-        )
+        else:
 
-        st.metric(
-            "Rating",
-            rating
-        )
+            score = 90
+            rating = "Good"
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric(
+                "Overall Score",
+                score
+            )
+
+        with col2:
+            st.metric(
+                "Rating",
+                rating
+            )
 
         st.subheader(
             "Recommendations"
         )
 
-        st.success(
-            "✅ Maintain strong arm extension."
-        )
+        if score == "N/A":
 
-        st.success(
-            "✅ Good lower-body drive."
-        )
+            st.info(
+                "Real pose detection has not been connected yet."
+            )
 
-        st.success(
-            "✅ Continue efficient hip rotation."
-        )
+            st.info(
+                "Elbow, knee, and hip measurements are waiting for video analysis."
+            )
+
+        else:
+
+            st.success(
+                "✅ Maintain strong arm extension."
+            )
+
+            st.success(
+                "✅ Good lower-body drive."
+            )
+
+            st.success(
+                "✅ Continue efficient hip rotation."
+            )
 
         st.info(
             """
