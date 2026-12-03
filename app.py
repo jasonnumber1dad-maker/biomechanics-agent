@@ -23,9 +23,12 @@ if uploaded_file is not None:
     if st.button("Analyze Video"):
 
         st.success(
-            "Video received. Analysis module coming next."
+            "Video uploaded successfully."
         )
 
+        st.write(
+            "Next step: Pose Detection"
+        )
 st.divider()
 
 st.caption(
