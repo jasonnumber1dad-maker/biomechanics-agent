@@ -1,7 +1,4 @@
 import streamlit as st
-import tempfile
-
-from pitching import process_pitching
 
 st.set_page_config(
     page_title="Apex Fastpitch Biomechanics Agent",
@@ -25,26 +22,9 @@ if uploaded_file is not None:
 
     if st.button("Analyze Video"):
 
-        with st.spinner("Analyzing..."):
-
-            tfile = tempfile.NamedTemporaryFile(
-                delete=False,
-                suffix=".mp4"
-            )
-
-            tfile.write(
-                uploaded_file.getvalue()
-            )
-
-            tfile.close()
-
-            process_pitching(
-                tfile.name
-            )
-
-            st.success(
-                "Analysis complete. Check console output for elbow angles."
-            )
+        st.success(
+            "Video received. Analysis module coming next."
+        )
 
 st.divider()
 
