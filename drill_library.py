@@ -1,10 +1,4 @@
-"""
-FastpitchIQ™ Curated Drill Video Library
-Maps verified biomechanical flaws to top-rated, confirmed instructional drill videos.
-"""
-
 DRILL_CATALOG = {
-    # ---------------- HITTING DRILLS ----------------
     "hitting_knee_collapse": [
         {
             "title": "Front-Leg Block & Firm Front Side Drill",
@@ -15,7 +9,7 @@ DRILL_CATALOG = {
         },
         {
             "title": "Back-Hip Load & Stride Balance Tee Drill",
-            "instructor": "Amanda Scarborough / Fastpitch Power",
+            "instructor": "Fastpitch Power",
             "rating": "4.9★ (Confirmed Fundamental)",
             "focus": "Builds athletic 110°–150° knee flex without over-squatting.",
             "url": "https://youtube.com"
@@ -37,7 +31,7 @@ DRILL_CATALOG = {
             "url": "https://youtube.com"
         },
         {
-            "title": "PVC Pipe / Bat-Behind-Back Hip Turn Drill",
+            "title": "Bat-Behind-Back Hip Turn Posture Drill",
             "instructor": "Antonelli Softball",
             "rating": "4.8★ (Confirmed Posture Fix)",
             "focus": "Keeps spine stacked (135°–168° hip angle) while rotating hips first.",
@@ -97,12 +91,10 @@ DRILL_CATALOG = {
             "url": "https://youtube.com"
         },
     ],
-
-    # ---------------- PITCHING DRILLS ----------------
     "pitching_arm_whip": [
         {
             "title": "K-Position Internal Rotation & Loose Arm Whip Drill",
-            "instructor": "Fastpitch Power (Amanda Scarborough)",
+            "instructor": "Fastpitch Power",
             "rating": "4.9★ (Verified IR Whip Fix)",
             "focus": "Develops loose elbow lag (130°–170°) into a fast snap at release.",
             "url": "https://youtube.com"
@@ -188,3 +180,10 @@ DRILL_CATALOG = {
             "instructor": "DR3 Fastpitch",
             "rating": "4.8★ (Competitive 12U Mastery)",
             "focus": "Simulates 2-strike and 3-2 counts with full mechanical consistency.",
+            "url": "https://youtube.com"
+        },
+    ],
+}
+
+def get_top_videos(category_key: str, limit: int = 3) -> list:
+    return DRILL_CATALOG.get(category_key, list())[:limit]
