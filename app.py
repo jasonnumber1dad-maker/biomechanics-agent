@@ -332,3 +332,4 @@ if uploaded_file is not None:
             p2.metric("Hip Tilt", f"{results['hip_tilt']}°")
             p3.metric("Stride Length", f"{results['stride_length']}%")
 
+            # Score & Rating
