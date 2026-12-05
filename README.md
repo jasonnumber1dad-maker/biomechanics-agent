@@ -1,4 +1,4 @@
-# 🥎 Apex Fastpitch Biomechanics Agent
+# 🥎 FastpitchIQ
 
 A cloud-based softball biomechanics analysis platform designed to help athletes, coaches, and parents evaluate pitching and hitting mechanics through video analysis.
 
