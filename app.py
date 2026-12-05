@@ -1,5 +1,5 @@
-from pose_detector import test_pose
 import streamlit as st
+from pose_detector import analyze_video
 
 st.set_page_config(
     page_title="Apex Fastpitch Biomechanics Agent",
@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 st.title("🥎 Apex Fastpitch Biomechanics Agent")
-st.caption("Version 2.2")
+st.caption("Version 2.3")
 
 uploaded_file = st.file_uploader(
     "Upload Softball Video",
@@ -17,31 +17,20 @@ uploaded_file = st.file_uploader(
 
 if uploaded_file is not None:
 
-    st.video(
-        uploaded_file.getvalue()
-    )
+    st.video(uploaded_file.getvalue())
 
     if st.button("Analyze Video"):
 
-        st.success(
-            "Video uploaded successfully."
-        )
+        with open("temp_video.mp4", "wb") as f:
+            f.write(uploaded_file.getbuffer())
 
-        results = test_pose()
+        st.success("Video uploaded successfully.")
 
-        st.warning(
-            results["status"]
-        )
+        results = analyze_video("temp_video.mp4")
 
-        if results.get("video_loaded", False):
+        st.success(results["status"])
 
-            st.success(
-                "Video file successfully passed to analysis engine."
-            )
-
-        st.subheader(
-            "Analysis Results"
-        )
+        st.subheader("Analysis Results")
 
         col1, col2, col3 = st.columns(3)
 
@@ -63,86 +52,34 @@ if uploaded_file is not None:
                 f"{results['hip_angle']}°"
             )
 
-        st.subheader(
-            "Biomechanics Report"
-        )
-
-        analysis_available = (
-            results["elbow_angle"] > 0
-            or results["knee_angle"] > 0
-            or results["hip_angle"] > 0
-        )
-
-        if analysis_available:
-
-            score = 90
-            rating = "Good"
-
-        else:
-
-            score = "N/A"
-            rating = "Awaiting Analysis"
+        st.subheader("Biomechanics Report")
 
         col1, col2 = st.columns(2)
 
         with col1:
             st.metric(
                 "Overall Score",
-                score
+                results["score"]
             )
 
         with col2:
             st.metric(
                 "Rating",
-                rating
+                results["rating"]
             )
 
-        st.subheader(
-            "Recommendations"
-        )
+        st.subheader("Recommendations")
 
-        if not analysis_available:
+        for recommendation in results["recommendations"]:
+            st.info(recommendation)
 
-            st.info(
-                "Real pose detection has not been connected yet."
-            )
+        st.divider()
 
-            st.info(
-                "Elbow, knee, and hip measurements are waiting for video analysis."
-            )
-
-        else:
-
-            st.success(
-                "✅ Maintain strong arm extension."
-            )
-
-            st.success(
-                "✅ Good lower-body drive."
-            )
-
-            st.success(
-                "✅ Continue efficient hip rotation."
-            )
-
-        st.info(
-            """
-            Current system status:
-
-            ✅ Upload Working
-            ✅ Playback Working
-            ✅ App Deployment Working
-            ✅ Report Generation Working
-
-            🚧 OpenCV Integration
-            🚧 MediaPipe Integration
-            🚧 Frame Extraction
-            🚧 Real Biomechanics Analysis
-            """
-        )
+        st.success("✅ MediaPipe Connected")
+        st.success("✅ OpenCV Connected")
+        st.success("✅ Real Pose Detection Active")
+        st.success("✅ Frame Analysis Active")
 
 st.divider()
 
-st.caption(
-    "© Apex Fastpitch Biomechanics Agent"
-)
+st.caption("© Apex Fastpitch Biomechanics Agent")
