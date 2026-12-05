@@ -1,8 +1,8 @@
 # 🥎 Apex Fastpitch Biomechanics Agent
 
-A softball video analysis platform built with Streamlit.
+A cloud-based softball biomechanics analysis platform designed to help athletes, coaches, and parents evaluate pitching and hitting mechanics through video analysis.
 
-The Apex Fastpitch Biomechanics Agent allows athletes, coaches, and parents to upload softball pitching or hitting videos, review footage, and generate biomechanics analysis reports through an expanding AI-powered workflow.
+The Apex Fastpitch Biomechanics Agent is being developed to deliver accessible movement assessment, performance scoring, and AI-assisted coaching recommendations using softball video footage.
 
 ---
 
@@ -15,33 +15,56 @@ The Apex Fastpitch Biomechanics Agent allows athletes, coaches, and parents to u
 - In-app video playback
 - Analysis workflow
 - Biomechanics dashboard
-- Performance scorecard
+- Performance scorecard framework
 - Coaching recommendation framework
 - Cloud deployment via Streamlit
 
+### Planned Features
+
+- Pose estimation
+- Joint angle analysis
+- Pitching mechanics scoring
+- Hitting mechanics scoring
+- Kinematic sequencing analysis
+- AI coaching recommendations
+- Downloadable PDF reports
+- Athlete progress tracking
+
 ---
 
-## Current Version
+## Project Status
 
-**Version 2.3**
+### ✅ Completed
 
-This release focuses on establishing a stable cloud-based video analysis platform and reporting workflow.
+- Streamlit cloud deployment
+- Video upload workflow
+- Video playback functionality
+- Analysis workflow
+- Modular application architecture
+- Project repository structure
 
-### Included
+### 🚧 In Development
 
-✅ Video Upload
+- OpenCV integration
+- MediaPipe integration
+- Pose detection pipeline
+- Landmark analysis
 
-✅ Video Playback
+---
 
-✅ Analyze Button Workflow
+## Installation
 
-✅ Analysis Dashboard
+```bash
+pip install -r requirements.txt
+```
 
-✅ Performance Score Generation
+---
 
-✅ Coaching Recommendation Display
+## Run Locally
 
-✅ Modular Analysis Architecture
+```bash
+streamlit run app.py
+```
 
 ---
 
@@ -66,23 +89,9 @@ biomechanics-agent/
 
 ---
 
-## Installation
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Run Locally
-
-```bash
-streamlit run app.py
-```
-
----
-
 ## Technology Stack
+
+### Current
 
 - Python
 - Streamlit
@@ -91,43 +100,48 @@ streamlit run app.py
 - Plotly
 - Matplotlib
 
-Future integrations:
+### Integrations In Progress
 
 - OpenCV
 - MediaPipe
+
+### Future Integrations
+
 - Machine Learning Models
-- Automated Biomechanics Scoring
+- Computer Vision Pipelines
+- AI Coaching Systems
 
 ---
 
-## Roadmap
+## Development Roadmap
 
-### Phase 1 ✅ Complete
+### Phase 1 ✅
 
-- Stable deployment
+- Stable cloud deployment
 - Video upload
 - Video playback
 - Analysis workflow
 
-### Phase 2 🚧 In Progress
+### Phase 2 🚧
 
-- Pose estimation pipeline
-- Landmark detection
-- Motion tracking
-- Biomechanics measurements
+- OpenCV compatibility
+- MediaPipe compatibility
+- Pose landmark detection
+- Frame processing
 
 ### Phase 3
 
-- Elbow angle analysis
-- Hip rotation analysis
-- Knee angle analysis
+- Elbow angle measurement
+- Knee angle measurement
 - Shoulder alignment analysis
+- Hip rotation analysis
 
 ### Phase 4
 
-- Pitching mechanics scorecard
-- Hitting mechanics scorecard
-- Movement efficiency scoring
+- Pitching mechanics scoring
+- Hitting mechanics scoring
+- Movement quality scoring
+- Performance benchmarking
 
 ### Phase 5
 
@@ -140,7 +154,7 @@ Future integrations:
 
 ## Vision
 
-The long-term goal of the Apex Fastpitch Biomechanics Agent is to provide affordable biomechanics analysis for softball athletes through cloud-based video assessment and AI-assisted coaching recommendations.
+The long-term goal of the Apex Fastpitch Biomechanics Agent is to provide affordable biomechanics analysis for softball athletes without requiring expensive laboratory equipment. By combining video analysis, computer vision, and AI-assisted coaching, the platform aims to make high-quality movement assessment accessible to athletes at every level of competition.
 
 ---
 
