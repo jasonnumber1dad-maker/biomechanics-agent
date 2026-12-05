@@ -57,7 +57,8 @@ h1 {text-align: center; font-size: 3rem !important; text-shadow: 0px 0px 12px rg
     background-color: rgba(17, 24, 39, 0.90) !important;
     border: 1px solid rgba(34, 211, 238, 0.35) !important;
 }
-[data-testid="stAlert"] p {color: #f8fafc !important; font-weight: 600 !important;}
+[data-testid="stAlert"] p, [data-testid="stAlert"] li {color: #f8fafc !important; font-weight: 500 !important;}
+a {color: #22d3ee !important; font-weight: 700 !important; text-decoration: underline !important;}
 </style>
 """
 
@@ -70,19 +71,20 @@ def generate_ai_coach_feedback(results: dict) -> str:
     api_key = api_key or os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        return "AI Coach is ready! Add GEMINI_API_KEY in Streamlit Cloud Secrets to unlock personalized drill plans."
+        return "AI Coach is ready! Add GEMINI_API_KEY in Streamlit Cloud Secrets to unlock personalized 12U drill plans."
 
     try:
         from google import genai
         client = genai.Client(api_key=api_key)
+        notes = [r.get("issue", "") if isinstance(r, dict) else str(r) for r in results.get("recommendations", list())]
         prompt = (
-            f"You are an elite fastpitch softball biomechanics coach. Analyze these {results.get('mode')} metrics "
-            f"and provide 3 concise coaching cues and 1 specific drill: "
+            f"You are an elite 12U fastpitch softball biomechanics coach. Analyze these {results.get('mode')} metrics "
+            f"and provide 3 concise, age-appropriate 12U coaching cues: "
             f"Rating: {results.get('rating')} ({results.get('score')}/100), "
             f"Elbow: {results.get('elbow_angle')} deg, Knee: {results.get('knee_angle')} deg, "
             f"Hip: {results.get('hip_angle')} deg, Shoulder Tilt: {results.get('shoulder_tilt')} deg, "
             f"Hip Tilt: {results.get('hip_tilt')} deg, Stride: {results.get('stride_length')}%, "
-            f"Notes: {', '.join(results.get('recommendations', []))}."
+            f"Findings: {', '.join(notes)}."
         )
         response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
         return response.text
@@ -91,15 +93,34 @@ def generate_ai_coach_feedback(results: dict) -> str:
 
 def format_report_text(results: dict, ai_feedback: str) -> str:
     vinfo = results.get("video_info", {})
-    recs = "\n".join(f"- {r}" for r in results.get("recommendations", []))
+    rec_blocks = list()
+    for r in results.get("recommendations", list()):
+        if isinstance(r, dict):
+            vids = "\n".join(
+                f"     {i+1}. {v['title']} — {v['instructor']} [{v['rating']}]\n"
+                f"        Focus: {v['focus']}\n"
+                f"        Link:  {v['url']}"
+                for i, v in enumerate(r.get("videos", list()))
+            )
+            rec_blocks.append(f"* {r['issue']}\n  Coaching Cue: {r['tip']}\n  Top 3 Confirmed Drill Videos:\n{vids}")
+        else:
+            rec_blocks.append(f"* {r}")
+    recs = "\n\n".join(rec_blocks)
+
     return (
-        f"FASTPITCHIQ BIOMECHANICS REPORT\n"
+        f"FASTPITCHIQ 12U BIOMECHANICS REPORT\n"
+        f"====================================================\n"
         f"Mode: {results.get('mode')} | Score: {results.get('score')}/100 | Rating: {results.get('rating')}\n"
         f"Tracked Side: {results.get('dominant_side')} ({results.get('detected_frames')} frames)\n"
         f"Video: {vinfo.get('duration')}s @ {vinfo.get('fps')} FPS\n\n"
-        f"METRICS:\n"
+        f"JOINT & POSTURE METRICS\n"
+        f"----------------------------------------------------\n"
         f"- Elbow: {results.get('elbow_angle')} deg | Knee: {results.get('knee_angle')} deg | Hip: {results.get('hip_angle')} deg\n"
         f"- Shoulder Tilt: {results.get('shoulder_tilt')} deg | Hip Tilt: {results.get('hip_tilt')} deg | Stride: {results.get('stride_length')}%\n\n"
-        f"RECOMMENDATIONS:\n{recs}\n\n"
-        f"AI COACH:\n{ai_feedback}\n"
+        f"CORRECTIVE RECOMMENDATIONS & TOP 3 DRILL VIDEOS\n"
+        f"----------------------------------------------------\n"
+        f"{recs}\n\n"
+        f"AI COACH FEEDBACK\n"
+        f"----------------------------------------------------\n"
+        f"{ai_feedback}\n"
     )
