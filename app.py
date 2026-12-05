@@ -16,7 +16,6 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* Background */
 .stApp {
     background:
         radial-gradient(circle at top left, rgba(99,102,241,.25) 0%, transparent 35%),
@@ -25,25 +24,21 @@ st.markdown("""
     color: #f8fafc !important;
 }
 
-/* Hide Streamlit branding */
 #MainMenu {visibility:hidden;}
 footer {visibility:hidden;}
 header {visibility:hidden;}
 
-/* Layout */
 .block-container {
     max-width: 1200px;
     padding-top: 2rem;
 }
 
-/* Logo glow */
 img {
     filter:
         drop-shadow(0px 0px 20px rgba(0,255,255,.35))
         drop-shadow(0px 0px 40px rgba(124,58,237,.25));
 }
 
-/* Headings */
 h1, h2, h3, p, span, label {
     color: #f8fafc !important;
 }
@@ -54,7 +49,7 @@ h1 {
     text-shadow: 0px 0px 12px rgba(0,255,255,.55);
 }
 
-/* Metric cards & labels (Fixes invisible headers/values) */
+/* Metric cards & labels */
 [data-testid="stMetric"] {
     background: rgba(17,24,39,.85);
     border: 1px solid rgba(34,211,238,.35);
@@ -72,6 +67,14 @@ h1 {
 [data-testid="stMetricValue"] div {
     color: #ffffff !important;
     font-weight: 700 !important;
+}
+
+/* Radio selector styling */
+[data-testid="stRadio"] > div {
+    background: rgba(17,24,39,.85);
+    border: 1px solid rgba(34,211,238,.35);
+    border-radius: 14px;
+    padding: 12px 20px;
 }
 
 /* Upload area & label */
@@ -104,8 +107,8 @@ h1 {
     border: none !important;
 }
 
-/* Buttons */
-.stButton > button {
+/* Buttons & Download buttons */
+.stButton > button, .stDownloadButton > button {
     width: 100%;
     background: linear-gradient(90deg, #06b6d4, #6366f1);
     color: white !important;
@@ -115,11 +118,11 @@ h1 {
     padding: 0.75rem;
 }
 
-.stButton > button:hover {
+.stButton > button:hover, .stDownloadButton > button:hover {
     transform: scale(1.02);
 }
 
-/* Status cards (Fixes low contrast inside st.success / st.warning / st.info) */
+/* Status cards */
 [data-testid="stAlert"] {
     border-radius: 16px;
     background-color: rgba(17, 24, 39, 0.90) !important;
@@ -133,14 +136,19 @@ h1 {
 </style>
 """, unsafe_allow_html=True)
 
-
 # --------------------------------------------------
-# AI COACH HELPER
+# AI COACH & REPORT HELPERS
 # --------------------------------------------------
 
 def generate_ai_coach_feedback(results: dict) -> str:
     """Generates personalized softball coaching feedback using Gemini if configured."""
-    api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+    api_key = None
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        pass
+    api_key = api_key or os.getenv("GEMINI_API_KEY")
+
     if not api_key:
         return (
             "AI Coach is ready to activate! Add `GEMINI_API_KEY = \"your-key\"` in your "
@@ -153,12 +161,15 @@ def generate_ai_coach_feedback(results: dict) -> str:
         client = genai.Client(api_key=api_key)
         prompt = f"""
         You are an elite fastpitch softball biomechanics coach.
-        Analyze these player metrics and provide 3 short, actionable coaching cues and 1 specific drill:
-        - Analysis Type: {results.get('rating', 'N/A')}
-        - Overall Score: {results.get('score', 'N/A')}
+        Analyze these {results.get('mode', 'Softball')} metrics and provide 3 short, actionable coaching cues and 1 specific drill:
+        - Mode & Rating: {results.get('rating', 'N/A')}
+        - Overall Score: {results.get('score', 'N/A')}/100
         - Elbow Angle: {results.get('elbow_angle', 'N/A')}°
         - Knee Angle: {results.get('knee_angle', 'N/A')}°
         - Hip Angle: {results.get('hip_angle', 'N/A')}°
+        - Shoulder Tilt: {results.get('shoulder_tilt', 'N/A')}°
+        - Hip Tilt: {results.get('hip_tilt', 'N/A')}°
+        - Max Stride Length: {results.get('stride_length', 'N/A')}%
         - Automated Notes: {', '.join(results.get('recommendations', []))}
         Keep it encouraging, clear, and concise.
         """
@@ -168,15 +179,44 @@ def generate_ai_coach_feedback(results: dict) -> str:
         )
         return response.text
     except Exception as e:
-        return f"AI Coach unavailable right now ({e}). Check your GEMINI_API_KEY and requirements.txt."
+        return f"AI Coach unavailable right now ({e}). Check your GEMINI_API_KEY in Streamlit Secrets."
 
+
+def format_report_text(results: dict, ai_feedback: str) -> str:
+    """Formats a downloadable biomechanics report."""
+    vinfo = results.get("video_info", {})
+    recs = "\n".join(f"- {r}" for r in results.get("recommendations", []))
+    return f"""FASTPITCHIQ™ BIOMECHANICS REPORT
+=========================================
+Analysis Mode : {results.get('mode')}
+Overall Score : {results.get('score')} / 100
+Rating        : {results.get('rating')}
+Tracked Side  : {results.get('dominant_side')} ({results.get('detected_frames')} frames analyzed)
+Video Info    : {vinfo.get('duration')}s | {vinfo.get('fps')} FPS | {vinfo.get('width')}x{vinfo.get('height')}
+
+JOINT & POSTURE METRICS
+-----------------------------------------
+- Elbow Angle   : {results.get('elbow_angle')}°
+- Knee Angle    : {results.get('knee_angle')}°
+- Hip Angle     : {results.get('hip_angle')}°
+- Shoulder Tilt : {results.get('shoulder_tilt')}°
+- Hip Tilt      : {results.get('hip_tilt')}°
+- Stride Length : {results.get('stride_length')}%
+
+TECHNIQUE RECOMMENDATIONS
+-----------------------------------------
+{recs}
+
+AI COACH FEEDBACK
+-----------------------------------------
+{ai_feedback}
+"""
 
 # --------------------------------------------------
 # HEADER
 # --------------------------------------------------
 
 col1, col2, col3 = st.columns([1, 2, 1])
-
 with col2:
     st.image("Designer (8).png", width=325)
 
@@ -238,8 +278,16 @@ c4.metric("AI Coach", "Active")
 st.divider()
 
 # --------------------------------------------------
-# UPLOADER & ANALYSIS
+# MODE SELECTOR & UPLOADER
 # --------------------------------------------------
+
+st.markdown("## Select Analysis Mode & Upload Video")
+
+analysis_mode = st.radio(
+    "Choose Softball Skill to Analyze:",
+    options=["Pitching", "Hitting"],
+    horizontal=True
+)
 
 uploaded_file = st.file_uploader(
     "Upload Softball Video",
@@ -249,7 +297,7 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
     st.video(uploaded_file.getvalue())
 
-    if st.button("Analyze Video", type="primary"):
+    if st.button(f"Analyze {analysis_mode} Video", type="primary"):
         temp_path = None
         try:
             suffix = os.path.splitext(uploaded_file.name)[1] or ".mp4"
@@ -257,77 +305,30 @@ if uploaded_file is not None:
                 tmp_file.write(uploaded_file.getbuffer())
                 temp_path = tmp_file.name
 
-            with st.spinner("Analyzing video biomechanics..."):
-                results = analyze_video(temp_path)
+            with st.spinner(f"Running MediaPipe pose detection for {analysis_mode.lower()}..."):
+                results = analyze_video(temp_path, mode=analysis_mode)
 
-            st.success(results.get("status", "Analysis Complete"))
+            st.success(results["status"])
 
-            st.markdown("## Analysis Results")
-            metric1, metric2, metric3 = st.columns(3)
-            metric1.metric("Elbow Angle", f"{results['elbow_angle']}°")
-            metric2.metric("Knee Angle", f"{results['knee_angle']}°")
-            metric3.metric("Hip Angle", f"{results['hip_angle']}°")
+            # Video Metadata Bar
+            vinfo = results.get("video_info", {})
+            st.markdown("## Video Telemetry")
+            v1, v2, v3, v4 = st.columns(4)
+            v1.metric("Duration", f"{vinfo.get('duration', 0)}s")
+            v2.metric("Frame Rate", f"{vinfo.get('fps', 0)} FPS")
+            v3.metric("Total Frames", f"{vinfo.get('frames', 0)}")
+            v4.metric("Analyzed Frames", f"{results.get('detected_frames', 0)}")
 
-            st.markdown("## Biomechanics Report")
-            report1, report2 = st.columns(2)
-            report1.metric("Overall Score", results["score"])
-            report2.metric("Analysis Type", results["rating"])
+            # Primary Joint Angles
+            st.markdown("## Joint Angle Measurements")
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Elbow Angle", f"{results['elbow_angle']}°")
+            m2.metric("Knee Angle", f"{results['knee_angle']}°")
+            m3.metric("Hip Angle", f"{results['hip_angle']}°")
 
-            st.markdown("## Technique Recommendations")
-            for recommendation in results.get("recommendations", []):
-                st.info(recommendation)
+            # Posture & Stride Metrics
+            p1, p2, p3 = st.columns(3)
+            p1.metric("Shoulder Tilt", f"{results['shoulder_tilt']}°")
+            p2.metric("Hip Tilt", f"{results['hip_tilt']}°")
+            p3.metric("Stride Length", f"{results['stride_length']}%")
 
-            st.markdown("## AI Coach Feedback")
-            with st.spinner("Generating personalized coaching cues..."):
-                ai_feedback = generate_ai_coach_feedback(results)
-            st.success(ai_feedback)
-
-        except Exception as error:
-            st.error(f"Analysis failed: {error}")
-        finally:
-            if temp_path and os.path.exists(temp_path):
-                os.remove(temp_path)
-
-# --------------------------------------------------
-# STATUS
-# --------------------------------------------------
-
-st.divider()
-st.markdown("## Platform Status")
-
-s1, s2, s3 = st.columns(3)
-with s1:
-    st.success("✅ Upload System Online")
-with s2:
-    st.success("✅ Video Processing Online")
-with s3:
-    st.success("✅ Reporting System Online")
-
-s4, s5, s6 = st.columns(3)
-with s4:
-    st.warning("⚡ Pose Detection Ready")
-with s5:
-    st.warning("⚡ MediaPipe Loaded")
-with s6:
-    st.warning("⚡ OpenCV Active")
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
-
-st.divider()
-st.markdown(
-    """
-    <div style="
-        text-align:center;
-        color:#9ca3af;
-        padding:15px;
-    ">
-        FastpitchIQ™<br>
-        AI-Powered Softball Biomechanics Analysis
-        <br><br>
-        © Jason Number 1 Dad Maker
-    </div>
-    """,
-    unsafe_allow_html=True
-)
