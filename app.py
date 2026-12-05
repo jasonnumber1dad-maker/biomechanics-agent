@@ -2,13 +2,21 @@ import streamlit as st
 from pose_detector import analyze_video
 
 st.set_page_config(
-    page_title="Apex Fastpitch Biomechanics Agent",
-    page_icon="🥎",
+    page_title="Apex Motion Analytics",
+    page_icon="Designer (8).png",
     layout="wide"
 )
 
-st.title("🥎 Apex Fastpitch Biomechanics Agent")
-st.caption("Version 2.3")
+st.image(
+    "Designer (8).png",
+    width=250
+)
+
+st.title("Apex Motion Analytics")
+
+st.caption(
+    "Video-Based Softball Biomechanics & Performance Analysis"
+)
 
 st.markdown(
     """
@@ -26,20 +34,37 @@ if uploaded_file is not None:
 
     st.video(uploaded_file.getvalue())
 
-    if st.button("Analyze Video", type="primary"):
+    if st.button(
+        "Analyze Video",
+        type="primary"
+    ):
 
         try:
 
-            with open("temp_video.mp4", "wb") as file:
-                file.write(uploaded_file.getbuffer())
+            with open(
+                "temp_video.mp4",
+                "wb"
+            ) as file:
 
-            with st.spinner("Analyzing video..."):
+                file.write(
+                    uploaded_file.getbuffer()
+                )
 
-                results = analyze_video("temp_video.mp4")
+            with st.spinner(
+                "Analyzing video..."
+            ):
 
-            st.success(results["status"])
+                results = analyze_video(
+                    "temp_video.mp4"
+                )
 
-            st.subheader("Analysis Results")
+            st.success(
+                results["status"]
+            )
+
+            st.subheader(
+                "Analysis Results"
+            )
 
             metric1, metric2, metric3 = st.columns(3)
 
@@ -58,7 +83,9 @@ if uploaded_file is not None:
                 f"{results['hip_angle']}°"
             )
 
-            st.subheader("Biomechanics Report")
+            st.subheader(
+                "Biomechanics Report"
+            )
 
             report1, report2 = st.columns(2)
 
@@ -68,14 +95,20 @@ if uploaded_file is not None:
             )
 
             report2.metric(
-                "Rating",
+                "Analysis Type",
                 results["rating"]
             )
 
-            st.subheader("Recommendations")
+            st.subheader(
+                "Recommendations"
+            )
 
-            for recommendation in results["recommendations"]:
-                st.info(recommendation)
+            for recommendation in results[
+                "recommendations"
+            ]:
+                st.info(
+                    recommendation
+                )
 
         except Exception as error:
 
@@ -85,19 +118,40 @@ if uploaded_file is not None:
 
 st.divider()
 
-st.subheader("System Status")
+st.subheader(
+    "System Status"
+)
 
-st.success("✅ Streamlit Deployment Operational")
-st.success("✅ Video Upload Operational")
-st.success("✅ Video Playback Operational")
-st.success("✅ Analysis Workflow Operational")
+st.success(
+    "✅ Streamlit Deployment Operational"
+)
 
-st.warning("🚧 Pose Detection Pipeline In Development")
-st.warning("🚧 Computer Vision Integration In Development")
-st.warning("🚧 Advanced Biomechanics Analysis In Development")
+st.success(
+    "✅ Video Upload Operational"
+)
+
+st.success(
+    "✅ Video Playback Operational"
+)
+
+st.success(
+    "✅ Analysis Workflow Operational"
+)
+
+st.warning(
+    "🚧 Pose Detection Pipeline In Development"
+)
+
+st.warning(
+    "🚧 Computer Vision Integration In Development"
+)
+
+st.warning(
+    "🚧 Advanced Biomechanics Analysis In Development"
+)
 
 st.divider()
 
 st.caption(
-    "© Apex Fastpitch Biomechanics Agent | Jason Number 1 Dad Maker"
+    "© Apex Motion Analytics | Jason Number 1 Dad Maker"
 )
