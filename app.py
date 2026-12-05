@@ -45,7 +45,6 @@ if uploaded_file is not None:
                 "temp_video.mp4",
                 "wb"
             ) as file:
-
                 file.write(
                     uploaded_file.getbuffer()
                 )
@@ -53,7 +52,6 @@ if uploaded_file is not None:
             with st.spinner(
                 "Analyzing video..."
             ):
-
                 results = analyze_video(
                     "temp_video.mp4"
                 )
