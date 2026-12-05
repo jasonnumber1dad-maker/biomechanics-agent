@@ -14,28 +14,28 @@ st.set_page_config(
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # HEADER
-c_left, c_mid, c_right = st.columns([1, 2, 1])
+c_left, c_mid, c_right = st.columns((1, 2, 1))
 with c_mid:
     st.image("Designer (8).png", width=325)
 
 st.markdown("<h1>FastpitchIQ</h1>", unsafe_allow_html=True)
 st.markdown(
     '<p style="text-align:center; font-size:22px; font-weight:600; color:#67e8f9 !important;">'
-    'AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
+    '12U AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
     unsafe_allow_html=True
 )
 
 st.info(
     "**Upload Your Video to Receive:**  "
-    "✅ Mechanics Analysis  |  ✅ Performance Scoring  |  "
-    "✅ Technique Feedback  |  ✅ AI Coaching Recommendations"
+    "✅ 12U Mechanics Analysis  |  ✅ Performance Scoring  |  "
+    "✅ Top 3 Vetted Drill Videos  |  ✅ AI Coaching Cues"
 )
 
 # CAPABILITIES
 st.markdown("## Platform Capabilities")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Pitching", "Ready")
-c2.metric("Hitting", "Ready")
+c1.metric("Pitching (12U)", "Ready")
+c2.metric("Hitting (12U)", "Ready")
 c3.metric("Reports", "Active")
 c4.metric("AI Coach", "Active")
 
@@ -43,8 +43,8 @@ st.divider()
 
 # MODE & UPLOADER
 st.markdown("## Select Analysis Mode & Upload Video")
-analysis_mode = st.radio("Choose Softball Skill to Analyze:", ["Pitching", "Hitting"], horizontal=True)
-uploaded_file = st.file_uploader("Upload Softball Video", type=["mp4", "mov", "avi"])
+analysis_mode = st.radio("Choose Softball Skill to Analyze:", ("Pitching", "Hitting"), horizontal=True)
+uploaded_file = st.file_uploader("Upload Softball Video", type=("mp4", "mov", "avi"))
 
 if uploaded_file is not None:
     st.video(uploaded_file.getvalue())
@@ -52,7 +52,8 @@ if uploaded_file is not None:
     if st.button(f"Analyze {analysis_mode} Video", type="primary"):
         temp_path = None
         try:
-            suffix = os.path.splitext(uploaded_file.name)[1] or ".mp4"
+            _, ext = os.path.splitext(uploaded_file.name)
+            suffix = ext if ext else ".mp4"
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp_file:
                 tmp_file.write(uploaded_file.getbuffer())
                 temp_path = tmp_file.name
@@ -86,19 +87,30 @@ if uploaded_file is not None:
             r1.metric("Overall Score", f"{results['score']} / 100")
             r2.metric("Performance Rating", results["rating"])
 
-            st.markdown("## Technique Recommendations")
+            st.markdown("## Technique Recommendations & Top 3 Confirmed Drill Videos")
             for rec in results["recommendations"]:
-                st.info(rec)
+                if isinstance(rec, dict):
+                    st.info(f"**{rec['issue']}**\n\n🎯 **Correction:** {rec['tip']}")
+                    vcols = st.columns(3)
+                    for idx, vid in enumerate(rec.get("videos", list())):
+                        with vcols[idx]:
+                            st.markdown(
+                                f"**#{idx+1} [{vid['title']}]({vid['url']})**  \n"
+                                f"*{vid['instructor']}* — `{vid['rating']}`  \n"
+                                f"{vid['focus']}"
+                            )
+                else:
+                    st.info(rec)
 
             st.markdown("## AI Coach Feedback")
-            with st.spinner("Generating personalized coaching cues..."):
+            with st.spinner("Generating personalized 12U coaching cues..."):
                 ai_feedback = generate_ai_coach_feedback(results)
             st.success(ai_feedback)
 
             st.download_button(
-                label="Download Biomechanics Report (.txt)",
+                label="Download 12U Biomechanics Report (.txt)",
                 data=format_report_text(results, ai_feedback),
-                file_name=f"FastpitchIQ_{analysis_mode}_Report.txt",
+                file_name=f"FastpitchIQ_12U_{analysis_mode}_Report.txt",
                 mime="text/plain"
             )
         except Exception as error:
@@ -121,4 +133,4 @@ s5.success("✅ MediaPipe Active")
 s6.success("✅ OpenCV Active")
 
 st.divider()
-st.caption("FastpitchIQ™ — AI-Powered Softball Biomechanics Analysis | © Jason Number 1 Dad Maker")
+st.caption("FastpitchIQ™ — 12U AI-Powered Softball Biomechanics Analysis | © Jason Number 1 Dad Maker")
