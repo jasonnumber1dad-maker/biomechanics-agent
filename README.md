@@ -160,4 +160,4 @@ The long-term goal of the Apex Fastpitch Biomechanics Agent is to provide afford
 
 ## Author
 
-Jason Number 1 Dad Maker
+Jason Yeargin
