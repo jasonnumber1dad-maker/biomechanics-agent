@@ -1,11 +1,7 @@
 import streamlit as st
 from pose_detector import analyze_video
 
-st.set_page_config(
-    page_title="Apex Motion Analytics",
-    page_icon="Designer (8).png",
-    layout="wide"
-)
+st.title("FastpitchIQ")
 
 st.image(
     "Designer (8).png",
