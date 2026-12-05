@@ -49,7 +49,6 @@ h1 {
     text-shadow: 0px 0px 12px rgba(0,255,255,.55);
 }
 
-/* Metric cards & labels */
 [data-testid="stMetric"] {
     background: rgba(17,24,39,.85);
     border: 1px solid rgba(34,211,238,.35);
@@ -69,7 +68,6 @@ h1 {
     font-weight: 700 !important;
 }
 
-/* Radio selector styling */
 [data-testid="stRadio"] > div {
     background: rgba(17,24,39,.85);
     border: 1px solid rgba(34,211,238,.35);
@@ -77,7 +75,6 @@ h1 {
     padding: 12px 20px;
 }
 
-/* Upload area & label */
 [data-testid="stFileUploader"] {
     border: 2px dashed #22d3ee;
     border-radius: 20px;
@@ -107,7 +104,6 @@ h1 {
     border: none !important;
 }
 
-/* Buttons & Download buttons */
 .stButton > button, .stDownloadButton > button {
     width: 100%;
     background: linear-gradient(90deg, #06b6d4, #6366f1);
@@ -122,7 +118,6 @@ h1 {
     transform: scale(1.02);
 }
 
-/* Status cards */
 [data-testid="stAlert"] {
     border-radius: 16px;
     background-color: rgba(17, 24, 39, 0.90) !important;
@@ -141,7 +136,6 @@ h1 {
 # --------------------------------------------------
 
 def generate_ai_coach_feedback(results: dict) -> str:
-    """Generates personalized softball coaching feedback using Gemini if configured."""
     api_key = None
     try:
         api_key = st.secrets.get("GEMINI_API_KEY")
@@ -151,7 +145,7 @@ def generate_ai_coach_feedback(results: dict) -> str:
 
     if not api_key:
         return (
-            "AI Coach is ready to activate! Add `GEMINI_API_KEY = \"your-key\"` in your "
+            "AI Coach is ready to activate! Add GEMINI_API_KEY in your "
             "Streamlit Cloud Secrets to unlock personalized drill plans."
         )
 
@@ -159,20 +153,21 @@ def generate_ai_coach_feedback(results: dict) -> str:
         from google import genai
 
         client = genai.Client(api_key=api_key)
-        prompt = f"""
-        You are an elite fastpitch softball biomechanics coach.
-        Analyze these {results.get('mode', 'Softball')} metrics and provide 3 short, actionable coaching cues and 1 specific drill:
-        - Mode & Rating: {results.get('rating', 'N/A')}
-        - Overall Score: {results.get('score', 'N/A')}/100
-        - Elbow Angle: {results.get('elbow_angle', 'N/A')}°
-        - Knee Angle: {results.get('knee_angle', 'N/A')}°
-        - Hip Angle: {results.get('hip_angle', 'N/A')}°
-        - Shoulder Tilt: {results.get('shoulder_tilt', 'N/A')}°
-        - Hip Tilt: {results.get('hip_tilt', 'N/A')}°
-        - Max Stride Length: {results.get('stride_length', 'N/A')}%
-        - Automated Notes: {', '.join(results.get('recommendations', []))}
-        Keep it encouraging, clear, and concise.
-        """
+        prompt = (
+            f"You are an elite fastpitch softball biomechanics coach. "
+            f"Analyze these {results.get('mode', 'Softball')} metrics and provide 3 short, actionable "
+            f"coaching cues and 1 specific drill: "
+            f"Mode & Rating: {results.get('rating', 'N/A')}, "
+            f"Overall Score: {results.get('score', 'N/A')}/100, "
+            f"Elbow Angle: {results.get('elbow_angle', 'N/A')} deg, "
+            f"Knee Angle: {results.get('knee_angle', 'N/A')} deg, "
+            f"Hip Angle: {results.get('hip_angle', 'N/A')} deg, "
+            f"Shoulder Tilt: {results.get('shoulder_tilt', 'N/A')} deg, "
+            f"Hip Tilt: {results.get('hip_tilt', 'N/A')} deg, "
+            f"Max Stride Length: {results.get('stride_length', 'N/A')}%, "
+            f"Automated Notes: {', '.join(results.get('recommendations', []))}. "
+            f"Keep it encouraging, clear, and concise."
+        )
         response = client.models.generate_content(
             model="gemini-2.5-flash",
             contents=prompt,
@@ -183,34 +178,31 @@ def generate_ai_coach_feedback(results: dict) -> str:
 
 
 def format_report_text(results: dict, ai_feedback: str) -> str:
-    """Formats a downloadable biomechanics report."""
     vinfo = results.get("video_info", {})
     recs = "\n".join(f"- {r}" for r in results.get("recommendations", []))
-    return f"""FASTPITCHIQ™ BIOMECHANICS REPORT
-=========================================
-Analysis Mode : {results.get('mode')}
-Overall Score : {results.get('score')} / 100
-Rating        : {results.get('rating')}
-Tracked Side  : {results.get('dominant_side')} ({results.get('detected_frames')} frames analyzed)
-Video Info    : {vinfo.get('duration')}s | {vinfo.get('fps')} FPS | {vinfo.get('width')}x{vinfo.get('height')}
-
-JOINT & POSTURE METRICS
------------------------------------------
-- Elbow Angle   : {results.get('elbow_angle')}°
-- Knee Angle    : {results.get('knee_angle')}°
-- Hip Angle     : {results.get('hip_angle')}°
-- Shoulder Tilt : {results.get('shoulder_tilt')}°
-- Hip Tilt      : {results.get('hip_tilt')}°
-- Stride Length : {results.get('stride_length')}%
-
-TECHNIQUE RECOMMENDATIONS
------------------------------------------
-{recs}
-
-AI COACH FEEDBACK
------------------------------------------
-{ai_feedback}
-"""
+    return (
+        f"FASTPITCHIQ BIOMECHANICS REPORT\n"
+        f"=========================================\n"
+        f"Analysis Mode : {results.get('mode')}\n"
+        f"Overall Score : {results.get('score')} / 100\n"
+        f"Rating        : {results.get('rating')}\n"
+        f"Tracked Side  : {results.get('dominant_side')} ({results.get('detected_frames')} frames analyzed)\n"
+        f"Video Info    : {vinfo.get('duration')}s | {vinfo.get('fps')} FPS | {vinfo.get('width')}x{vinfo.get('height')}\n\n"
+        f"JOINT & POSTURE METRICS\n"
+        f"-----------------------------------------\n"
+        f"- Elbow Angle   : {results.get('elbow_angle')} deg\n"
+        f"- Knee Angle    : {results.get('knee_angle')} deg\n"
+        f"- Hip Angle     : {results.get('hip_angle')} deg\n"
+        f"- Shoulder Tilt : {results.get('shoulder_tilt')} deg\n"
+        f"- Hip Tilt      : {results.get('hip_tilt')} deg\n"
+        f"- Stride Length : {results.get('stride_length')}%\n\n"
+        f"TECHNIQUE RECOMMENDATIONS\n"
+        f"-----------------------------------------\n"
+        f"{recs}\n\n"
+        f"AI COACH FEEDBACK\n"
+        f"-----------------------------------------\n"
+        f"{ai_feedback}\n"
+    )
 
 # --------------------------------------------------
 # HEADER
@@ -221,19 +213,9 @@ with col2:
     st.image("Designer (8).png", width=325)
 
 st.markdown("<h1>FastpitchIQ</h1>", unsafe_allow_html=True)
-
 st.markdown(
-    """
-    <div style="
-        text-align:center;
-        font-size:22px;
-        font-weight:600;
-        color:#67e8f9;
-        margin-bottom:25px;
-    ">
-        AI-Powered Biomechanics Analysis for Fastpitch Softball
-    </div>
-    """,
+    '<p style="text-align:center; font-size:22px; font-weight:600; color:#67e8f9 !important; margin-bottom:25px;">'
+    'AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
     unsafe_allow_html=True
 )
 
@@ -241,26 +223,10 @@ st.markdown(
 # HERO CARD
 # --------------------------------------------------
 
-st.markdown(
-    """
-    <div style="
-        background:rgba(17,24,39,.80);
-        border:1px solid rgba(34,211,238,.25);
-        border-radius:20px;
-        padding:25px;
-        margin-bottom:25px;
-        text-align:center;
-        color:#f8fafc;
-    ">
-        <h3 style="color:#67e8f9 !important;">Upload Your Video</h3>
-        Receive:<br><br>
-        ✅ Mechanics Analysis<br>
-        ✅ Performance Scoring<br>
-        ✅ Technique Feedback<br>
-        ✅ AI Coaching Recommendations
-    </div>
-    """,
-    unsafe_allow_html=True
+st.info(
+    "**Upload Your Video to Receive:**\n\n"
+    "✅ Mechanics Analysis  |  ✅ Performance Scoring  |  "
+    "✅ Technique Feedback  |  ✅ AI Coaching Recommendations"
 )
 
 # --------------------------------------------------
@@ -310,7 +276,6 @@ if uploaded_file is not None:
 
             st.success(results["status"])
 
-            # Video Metadata Bar
             vinfo = results.get("video_info", {})
             st.markdown("## Video Telemetry")
             v1, v2, v3, v4 = st.columns(4)
@@ -319,17 +284,24 @@ if uploaded_file is not None:
             v3.metric("Total Frames", f"{vinfo.get('frames', 0)}")
             v4.metric("Analyzed Frames", f"{results.get('detected_frames', 0)}")
 
-            # Primary Joint Angles
             st.markdown("## Joint Angle Measurements")
             m1, m2, m3 = st.columns(3)
             m1.metric("Elbow Angle", f"{results['elbow_angle']}°")
             m2.metric("Knee Angle", f"{results['knee_angle']}°")
             m3.metric("Hip Angle", f"{results['hip_angle']}°")
 
-            # Posture & Stride Metrics
             p1, p2, p3 = st.columns(3)
             p1.metric("Shoulder Tilt", f"{results['shoulder_tilt']}°")
             p2.metric("Hip Tilt", f"{results['hip_tilt']}°")
             p3.metric("Stride Length", f"{results['stride_length']}%")
 
-            # Score & Rating
+            st.markdown("## Biomechanics Report")
+            r1, r2 = st.columns(2)
+            r1.metric("Overall Score", f"{results['score']} / 100")
+            r2.metric("Performance Rating", results["rating"])
+
+            st.markdown("## Technique Recommendations")
+            for recommendation in results["recommendations"]:
+                st.info(recommendation)
+
+            st.markdown("## AI Coach Feedback")
