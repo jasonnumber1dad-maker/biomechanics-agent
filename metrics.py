@@ -2,17 +2,38 @@ import numpy as np
 
 
 def calculate_angle(a, b, c):
+    """
+    Calculate the angle formed by three points.
+
+    Parameters
+    ----------
+    a : tuple
+        First coordinate (x, y)
+    b : tuple
+        Vertex coordinate (x, y)
+    c : tuple
+        Third coordinate (x, y)
+
+    Returns
+    -------
+    float
+        Angle in degrees
+    """
 
     a = np.array(a)
     b = np.array(b)
     c = np.array(c)
 
-    radians = np.arctan2(
-        c[1] - b[1],
-        c[0] - b[0]
-    ) - np.arctan2(
-        a[1] - b[1],
-        a[0] - b[0]
+    radians = (
+        np.arctan2(
+            c[1] - b[1],
+            c[0] - b[0]
+        )
+        -
+        np.arctan2(
+            a[1] - b[1],
+            a[0] - b[0]
+        )
     )
 
     angle = np.abs(
@@ -30,6 +51,9 @@ def elbow_angle(
     elbow,
     wrist
 ):
+    """
+    Calculate elbow angle.
+    """
 
     return calculate_angle(
         shoulder,
@@ -43,6 +67,9 @@ def knee_angle(
     knee,
     ankle
 ):
+    """
+    Calculate knee angle.
+    """
 
     return calculate_angle(
         hip,
@@ -51,10 +78,29 @@ def knee_angle(
     )
 
 
+def hip_angle(
+    shoulder,
+    hip,
+    knee
+):
+    """
+    Calculate hip angle.
+    """
+
+    return calculate_angle(
+        shoulder,
+        hip,
+        knee
+    )
+
+
 def shoulder_tilt(
     left_shoulder,
     right_shoulder
 ):
+    """
+    Calculate shoulder tilt.
+    """
 
     dx = (
         right_shoulder[0]
@@ -78,6 +124,9 @@ def hip_tilt(
     left_hip,
     right_hip
 ):
+    """
+    Calculate hip tilt.
+    """
 
     dx = (
         right_hip[0]
@@ -98,12 +147,16 @@ def hip_tilt(
 
 
 def biomechanics_summary():
+    """
+    Available biomechanics calculations.
+    """
 
     return {
         "status": "ready",
-        "angles": [
-            "elbow",
-            "knee",
+        "metrics": [
+            "elbow_angle",
+            "knee_angle",
+            "hip_angle",
             "shoulder_tilt",
             "hip_tilt"
         ]
