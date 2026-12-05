@@ -1,71 +1,49 @@
-# Apex Fastpitch Biomechanics Agent
+# 🥎 Apex Fastpitch Biomechanics Agent
 
-A softball pitching and hitting biomechanics analyzer built with Streamlit.
+A softball video analysis platform built with Streamlit.
+
+The Apex Fastpitch Biomechanics Agent allows athletes, coaches, and parents to upload softball pitching or hitting videos, review footage, and generate biomechanics analysis reports through an expanding AI-powered workflow.
+
+---
 
 ## Features
 
+### Current Features
+
 - Upload softball pitching videos
 - Upload softball hitting videos
-- Video playback inside the application
-- Biomechanics dashboard
-- Foundation for AI-powered movement analysis
-
-## Current Status
-
-This is an early demonstration version.
-
-### Current Functionality
-
-- Streamlit cloud deployment
-- Video upload
 - In-app video playback
-- Analyze button workflow
-- Custom Python module loading
-- Foundation for pose detection pipeline
+- Analysis workflow
+- Biomechanics dashboard
+- Performance scorecard
+- Coaching recommendation framework
+- Cloud deployment via Streamlit
 
-### Development Progress
+---
 
-#### Completed
+## Current Version
 
-- Streamlit application deployed
-- Video upload working
-- Video playback working
-- Analyze button working
-- Custom module imports working
-- Project structure established
+**Version 2.3**
 
-#### In Progress
+This release focuses on establishing a stable cloud-based video analysis platform and reporting workflow.
 
-- OpenCV cloud compatibility
-- MediaPipe cloud compatibility
-- Pose detection pipeline
+### Included
 
-#### Planned
+✅ Video Upload
 
-- Pose estimation
-- Joint angle analysis
-- Pitching mechanics scoring
-- Hitting mechanics scoring
-- Kinematic sequencing analysis
-- AI coaching recommendations
-- Downloadable reports
+✅ Video Playback
 
-### Known Issues
+✅ Analyze Button Workflow
 
-- OpenCV import currently fails in Streamlit Cloud
-- MediaPipe depends on OpenCV and cannot be tested until OpenCV is resolved
+✅ Analysis Dashboard
 
-## Installation
+✅ Performance Score Generation
 
-```bash
-pip install -r requirements.txt
-```
+✅ Coaching Recommendation Display
 
-## Run
+✅ Modular Analysis Architecture
 
-```bash
-streamlit run app.py
-```
+---
 
 ## Project Structure
 
@@ -86,49 +64,85 @@ biomechanics-agent/
 └── training_v1/
 ```
 
-## Technologies
+---
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Run Locally
+
+```bash
+streamlit run app.py
+```
+
+---
+
+## Technology Stack
 
 - Python
 - Streamlit
-- MediaPipe
-- OpenCV
 - NumPy
 - Pandas
 - Plotly
 - Matplotlib
 
+Future integrations:
+
+- OpenCV
+- MediaPipe
+- Machine Learning Models
+- Automated Biomechanics Scoring
+
+---
+
 ## Roadmap
 
-### Phase 1 ✅
+### Phase 1 ✅ Complete
 
-- Stable cloud deployment
+- Stable deployment
 - Video upload
 - Video playback
+- Analysis workflow
 
-### Phase 2 🚧
+### Phase 2 🚧 In Progress
 
-- OpenCV compatibility
-- MediaPipe compatibility
-- Pose landmark detection
+- Pose estimation pipeline
+- Landmark detection
+- Motion tracking
+- Biomechanics measurements
 
 ### Phase 3
 
-- Elbow angle measurement
-- Knee angle measurement
-- Shoulder tilt analysis
+- Elbow angle analysis
 - Hip rotation analysis
+- Knee angle analysis
+- Shoulder alignment analysis
 
 ### Phase 4
 
-- Pitching scorecard
-- Hitting scorecard
-- Movement quality scoring
+- Pitching mechanics scorecard
+- Hitting mechanics scorecard
+- Movement efficiency scoring
 
 ### Phase 5
 
 - AI-generated coaching feedback
-- Personalized improvement recommendations
-- PDF report generation
+- Personalized recommendations
+- Downloadable reports
+- Athlete progress tracking
+
+---
+
+## Vision
+
+The long-term goal of the Apex Fastpitch Biomechanics Agent is to provide affordable biomechanics analysis for softball athletes through cloud-based video assessment and AI-assisted coaching recommendations.
+
+---
 
 ## Author
 
