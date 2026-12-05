@@ -71,15 +71,15 @@ def generate_ai_coach_feedback(results: dict) -> str:
     api_key = api_key or os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        return "AI Coach is ready! Add GEMINI_API_KEY in Streamlit Cloud Secrets to unlock personalized 12U drill plans."
+        return "AI Coach is ready! Add GEMINI_API_KEY in Streamlit Cloud Secrets to unlock personalized drill plans."
 
     try:
         from google import genai
         client = genai.Client(api_key=api_key)
         notes = [r.get("issue", "") if isinstance(r, dict) else str(r) for r in results.get("recommendations", list())]
         prompt = (
-            f"You are an elite 12U fastpitch softball biomechanics coach. Analyze these {results.get('mode')} metrics "
-            f"and provide 3 concise, age-appropriate 12U coaching cues: "
+            f"You are an elite fastpitch softball biomechanics coach. Analyze these {results.get('mode')} metrics "
+            f"and provide 3 concise, age-appropriate coaching cues: "
             f"Rating: {results.get('rating')} ({results.get('score')}/100), "
             f"Elbow: {results.get('elbow_angle')} deg, Knee: {results.get('knee_angle')} deg, "
             f"Hip: {results.get('hip_angle')} deg, Shoulder Tilt: {results.get('shoulder_tilt')} deg, "
@@ -108,7 +108,7 @@ def format_report_text(results: dict, ai_feedback: str) -> str:
     recs = "\n\n".join(rec_blocks)
 
     return (
-        f"FASTPITCHIQ 12U BIOMECHANICS REPORT\n"
+        f"FASTPITCHIQ BIOMECHANICS REPORT\n"
         f"====================================================\n"
         f"Mode: {results.get('mode')} | Score: {results.get('score')}/100 | Rating: {results.get('rating')}\n"
         f"Tracked Side: {results.get('dominant_side')} ({results.get('detected_frames')} frames)\n"
