@@ -10,6 +10,13 @@ st.set_page_config(
 st.title("🥎 Apex Fastpitch Biomechanics Agent")
 st.caption("Version 2.3")
 
+st.markdown(
+    """
+    Upload a softball pitching or hitting video to generate
+    biomechanics analysis and performance feedback.
+    """
+)
+
 uploaded_file = st.file_uploader(
     "Upload Softball Video",
     type=["mp4", "mov", "avi"]
@@ -19,67 +26,78 @@ if uploaded_file is not None:
 
     st.video(uploaded_file.getvalue())
 
-    if st.button("Analyze Video"):
+    if st.button("Analyze Video", type="primary"):
 
-        with open("temp_video.mp4", "wb") as f:
-            f.write(uploaded_file.getbuffer())
+        try:
 
-        st.success("Video uploaded successfully.")
+            with open("temp_video.mp4", "wb") as file:
+                file.write(uploaded_file.getbuffer())
 
-        results = analyze_video("temp_video.mp4")
+            with st.spinner("Analyzing video..."):
 
-        st.success(results["status"])
+                results = analyze_video("temp_video.mp4")
 
-        st.subheader("Analysis Results")
+            st.success(results["status"])
 
-        col1, col2, col3 = st.columns(3)
+            st.subheader("Analysis Results")
 
-        with col1:
-            st.metric(
+            metric1, metric2, metric3 = st.columns(3)
+
+            metric1.metric(
                 "Elbow Angle",
                 f"{results['elbow_angle']}°"
             )
 
-        with col2:
-            st.metric(
+            metric2.metric(
                 "Knee Angle",
                 f"{results['knee_angle']}°"
             )
 
-        with col3:
-            st.metric(
+            metric3.metric(
                 "Hip Angle",
                 f"{results['hip_angle']}°"
             )
 
-        st.subheader("Biomechanics Report")
+            st.subheader("Biomechanics Report")
 
-        col1, col2 = st.columns(2)
+            report1, report2 = st.columns(2)
 
-        with col1:
-            st.metric(
+            report1.metric(
                 "Overall Score",
                 results["score"]
             )
 
-        with col2:
-            st.metric(
+            report2.metric(
                 "Rating",
                 results["rating"]
             )
 
-        st.subheader("Recommendations")
+            st.subheader("Recommendations")
 
-        for recommendation in results["recommendations"]:
-            st.info(recommendation)
+            for recommendation in results["recommendations"]:
+                st.info(recommendation)
 
-        st.divider()
+        except Exception as error:
 
-        st.success("✅ MediaPipe Connected")
-        st.success("✅ OpenCV Connected")
-        st.success("✅ Real Pose Detection Active")
-        st.success("✅ Frame Analysis Active")
+            st.error(
+                f"Analysis failed: {error}"
+            )
 
 st.divider()
 
-st.caption("© Apex Fastpitch Biomechanics Agent")
+st.subheader("System Status")
+
+st.success("✅ Streamlit Deployment Operational")
+st.success("✅ Video Upload Operational")
+st.success("✅ Video Playback Operational")
+st.success("✅ Analysis Workflow Operational")
+
+st.warning("🚧 Pose Detection Pipeline In Development")
+st.warning("🚧 Computer Vision Integration In Development")
+st.warning("🚧 Advanced Biomechanics Analysis In Development")
+
+st.divider()
+
+st.caption(
+    "© Apex Fastpitch Biomechanics Agent | Jason Number 1 Dad Maker"
+)
