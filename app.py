@@ -21,21 +21,21 @@ with c_mid:
 st.markdown("<h1>FastpitchIQ</h1>", unsafe_allow_html=True)
 st.markdown(
     '<p style="text-align:center; font-size:22px; font-weight:600; color:#67e8f9 !important;">'
-    '12U AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
+    '11U AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
     unsafe_allow_html=True
 )
 
 st.info(
     "**Upload Your Video to Receive:**  "
-    "✅ 12U Mechanics Analysis  |  ✅ Performance Scoring  |  "
+    "✅ 11U Mechanics Analysis  |  ✅ Performance Scoring  |  "
     "✅ Top 3 Vetted Drill Videos  |  ✅ AI Coaching Cues"
 )
 
 # CAPABILITIES
 st.markdown("## Platform Capabilities")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Pitching (12U)", "Ready")
-c2.metric("Hitting (12U)", "Ready")
+c1.metric("Pitching (11U)", "Ready")
+c2.metric("Hitting (11U)", "Ready")
 c3.metric("Reports", "Active")
 c4.metric("AI Coach", "Active")
 
