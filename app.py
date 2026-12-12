@@ -21,21 +21,21 @@ with c_mid:
 st.markdown("<h1>FastpitchIQ</h1>", unsafe_allow_html=True)
 st.markdown(
     '<p style="text-align:center; font-size:22px; font-weight:600; color:#67e8f9 !important;">'
-    '11U AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
+    'AI-Powered Biomechanics Analysis for Fastpitch Softball</p>',
     unsafe_allow_html=True
 )
 
 st.info(
     "**Upload Your Video to Receive:**  "
-    "✅ 11U Mechanics Analysis  |  ✅ Performance Scoring  |  "
+    "✅ Mechanics Analysis  |  ✅ Performance Scoring  |  "
     "✅ Top 3 Vetted Drill Videos  |  ✅ AI Coaching Cues"
 )
 
 # CAPABILITIES
 st.markdown("## Platform Capabilities")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Pitching (11U)", "Ready")
-c2.metric("Hitting (11U)", "Ready")
+c1.metric("Pitching", "Ready")
+c2.metric("Hitting", "Ready")
 c3.metric("Reports", "Active")
 c4.metric("AI Coach", "Active")
 
@@ -103,14 +103,14 @@ if uploaded_file is not None:
                     st.info(rec)
 
             st.markdown("## AI Coach Feedback")
-            with st.spinner("Generating personalized 12U coaching cues..."):
+            with st.spinner("Generating personalized coaching cues..."):
                 ai_feedback = generate_ai_coach_feedback(results)
             st.success(ai_feedback)
 
             st.download_button(
-                label="Download 12U Biomechanics Report (.txt)",
+                label="Download Biomechanics Report (.txt)",
                 data=format_report_text(results, ai_feedback),
-                file_name=f"FastpitchIQ_12U_{analysis_mode}_Report.txt",
+                file_name=f"FastpitchIQ_{analysis_mode}_Report.txt",
                 mime="text/plain"
             )
         except Exception as error:
@@ -133,4 +133,4 @@ s5.success("✅ MediaPipe Active")
 s6.success("✅ OpenCV Active")
 
 st.divider()
-st.caption("FastpitchIQ™ — 12U AI-Powered Softball Biomechanics Analysis | © Jason Number 1 Dad Maker")
+st.caption("FastpitchIQ™ — AI-Powered Softball Biomechanics Analysis | © Jason Number 1 Dad Maker")
